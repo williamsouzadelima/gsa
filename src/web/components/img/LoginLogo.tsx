@@ -16,7 +16,6 @@ const OPENVAS_SCAN_DARK_LOGO = 'openvasHorizontal-scan-dark.svg';
 const StyledImage = styled(Image)`
   display: flex;
   width: 300px;
-  max-width: 100%;
 `;
 
 const LoginLogo = () => {
@@ -31,13 +30,12 @@ const LoginLogo = () => {
       ? OPENVAS_DARK_LOGO
       : OPENVAS_LOGO;
 
-  return (
-    <StyledImage
-      alt={isScanLogo ? 'OPENVAS SCAN' : 'OPENVAS'}
-      data-testid="login-logo"
-      src={loginTopLogo}
-    />
-  );
+  // The wordmark is the product's own (GSA_VENDOR_TITLE, as in the page title);
+  // without a configured title the text stays what the upstream shows.
+  const alt =
+    gmp?.settings?.vendorTitle ?? (isScanLogo ? 'OPENVAS SCAN' : 'OPENVAS');
+
+  return <StyledImage alt={alt} data-testid="login-logo" src={loginTopLogo} />;
 };
 
 export default LoginLogo;

@@ -43,10 +43,15 @@ const DetailsInset = styled.div`
   padding-bottom: 4px;
 `;
 
+// Suricatoos: the expanded row takes the surface of the theme, with the white of
+// the upstream as the reserve, as Display.tsx and LoginForm.tsx do
+// (ErrorContainer.jsx does the same with the tokens of danger). In the
+// light scheme the surface is the same white; in the even positions, the dark
+// stripe of the theme (section 13) still wins (§6.2 of the design).
 const StyledTableRow = styled(TableRow)`
   &,
   &:hover {
-    background-color: ${Theme.surface} !important;
+    background-color: var(--sur-surface, ${Theme.white}) !important;
   }
   & td {
     border-bottom: none;

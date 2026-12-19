@@ -8,7 +8,6 @@ import styled from 'styled-components';
 import {type ToString} from 'gmp/types';
 import {isDefined} from 'gmp/utils/identity';
 import LegendLabel from 'web/components/chart/base/LegendLabel';
-import {DEFAULT_SHAPE_SIZE} from 'web/components/chart/base/LegendLine';
 import ToolTip, {type ToolTipRef} from 'web/components/chart/base/ToolTip';
 import Theme from 'web/utils/theme';
 
@@ -57,9 +56,9 @@ const StyledLegend = styled.div<StyledLegendProps>`
   max-height: ${({$maxHeight}) => isDefined($maxHeight) && `${$maxHeight}px`};
   overflow-y: ${({$maxHeight}) => isDefined($maxHeight) && 'auto'};
   user-select: none;
-  white-space: nowrap;
-  color: ${Theme.text};
-  opacity: 0.75;
+  color: var(--sur-text-dim, ${Theme.black});
+  font-size: 12px;
+  opacity: 1;
 `;
 
 export const Item = styled.div`
@@ -80,8 +79,11 @@ export const Item = styled.div`
 const Rect = styled.div<RectProps>`
   display: flex;
   align-items: center;
-  width: ${DEFAULT_SHAPE_SIZE}px;
-  height: 10px;
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  margin-right: 3px;
+  border-radius: 50%;
   background-color: ${props => props.color};
   border-radius: 4px;
 `;
